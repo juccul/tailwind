@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1834" />
+    <title>Tailwind — Into the Dusk</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%23ffb317' d='M0 10L42 4L12 36L9 29L25 16L7 24Z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/tailwind/assets/index-DfmJH8Pm.js"></script>
+    <link rel="stylesheet" crossorigin href="/tailwind/assets/index-ClQZbllz.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="leaf" viewBox="0 0 24 24">
+          <path d="M20 3C14 6 6 3 4 11a7 7 0 0 0 11 7c5-4 5-10 5-15ZM3 21l11-11" />
+        </symbol>
+        <symbol id="watch" viewBox="0 0 24 24">
+          <circle cx="12" cy="14" r="8" />
+          <path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M5 3.8Q5 1 7.7 2.4L22 11Q23.5 12 22 13L7.7 21.6Q5 23 5 20Z"
+          />
+        </symbol>
+        <symbol id="shuffle" viewBox="0 0 24 24">
+          <path d="M3 6h2q3 0 5 3m4 6q2 3 5 3h3m-3-3 3 3-3 3M3 18h2c7 0 7-12 14-12h3m-3-3 3 3-3 3" />
+        </symbol>
+        <symbol id="pad" viewBox="0 0 24 24">
+          <path d="M8 5h8q4 0 5 5l1 6q.4 6-5 1l-1-1H8l-1 1q-5.4 5-5-1l1-6q1-5 5-5Z" />
+          <path d="M6 10.5h4M8 8.5v4m7-1h.1m2.8-2.5h.1" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M2 8H6L12 3V21L6 16H2Z" />
+          <path d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M2 8H6L12 3V21L6 16H2Z" />
+          <path d="m16 9 6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+        <symbol id="small" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="5" stroke-linecap="butt" d="M8 4v16m8 0V4" />
+        </symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18" /></symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6" /></symbol>
+        <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c6-4 8 4 15 0v10c-7 4-9-4-15 0Z" /></symbol>
+        <symbol id="home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v11h5v-6h4v6h5V10" /></symbol>
+        <symbol id="map" viewBox="0 0 24 24">
+          <path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 22 2 12C-4 4 7-2 12 5 17-2 28 4 22 12Z" fill="currentColor" />
+          <path d="M4 9Q4 6 8 6" fill="none" stroke="#fff9" stroke-width="2" />
+        </symbol>
+        <symbol id="crystal" viewBox="0 0 24 24">
+          <path d="M3 11 13 0 21 9 10 24Z" fill="#ffb512" stroke="#fffac4" stroke-width="1.6" />
+          <path d="m3 11 9-2 1-9m-1 9 9 0-11 15" fill="#fff394" stroke="none" />
+        </symbol>
+        <symbol id="roost" viewBox="0 0 24 24">
+          <path d="M1 4q6 1 11 6 5-5 11-6l-3 6-7 4 5-1-6 7-6-7 5 1-7-4Z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="mask" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            fill-rule="evenodd"
+            d="M1 2l6 4 5-2 5 2 6-4-3 13-8 7-8-7zm4 7 6 3-1 2-4-2zm14 0-6 3 1 2 4-2z"
+          />
+        </symbol>
+        <symbol id="relic" viewBox="0 0 24 24">
+          <path d="m12 1 6 10-6 12-6-12Z" fill="currentColor" stroke="none" />
+          <path d="m6 5-4 6 4 6M18 5l4 6-4 6" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 24 24">
+          <path d="M12 1 2 5v4q0 8 10 14 10-6 10-14V5Z" fill="#57efff" />
+          <path d="m12 5-6 3q0 6 6 10Z" fill="#136fa5" />
+        </symbol>
+        <symbol id="t-boost" viewBox="0 0 24 24"><path d="M13.5 2 4.5 13.5h6.5l-1 8.5 9-11.5h-6.5Z" /></symbol>
+        <symbol id="t-dive" viewBox="0 0 24 24"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4 20.5h16" /></symbol>
+        <symbol id="t-turn" viewBox="0 0 24 24"><path d="M7 21V10a5 5 0 0 1 10 0v8.5m-4-4 4 4 4-4" /></symbol>
+        <symbol id="counterMark" viewBox="0 0 42 42" stroke="none">
+          <path d="M1 22 11 12V18H16L14 24H11V30ZM41 22 31 12V18H27L25 24H31V30Z" fill="currentColor"/>
+          <path d="M28 4 20 24 21 31 15 38 13 31 18 15Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="tell-cut" viewBox="0 0 32 32">
+          <path d="M3 24Q7 12 20 4 11 13 3 24M7 29Q11 12 28 3 16 15 13 26ZM16 27Q20 16 30 10L21 25Z" />
+        </symbol>
+        <symbol id="tell-charge" viewBox="0 0 32 32">
+          <path
+            d="M2 3Q7 12 13 12L9 16Q2 15 2 3M30 3Q25 12 19 12L23 16Q30 15 30 3M6 17L11 19 16 11 21 19 26 17 21 24 20 28 12 28 11 24Z"
+          />
+          <path fill="#14213c" d="M10 19L15 21 14 23ZM22 19L17 21 18 23Z" />
+        </symbol>
+        <symbol id="tell-bounce" viewBox="0 0 32 32"><path d="M1 4h6l9 17 6-12-5-2 12-5 2 13-4-3-11 20Z"/></symbol>
+        <symbol id="tell-dive" viewBox="0 0 32 32">
+          <path
+            d="M1 4L12 10 14 17 6 13 10 18 5 16ZM31 4L20 10 18 17 26 13 22 18 27 16ZM6 18L16 22 26 18 16 29Z"
+          />
+        </symbol>
+        <symbol id="tell-sweep" viewBox="0 0 32 32">
+          <path
+            d="M25 14Q23 8 10 11 25 4 29 11L31 7 30 16 22 18ZM2 14Q5 23 30 19 8 29 2 22L2 26 0 15 10 13Z"
+          />
+        </symbol>
+        <symbol id="tell-clear" viewBox="0 0 32 32"><path d="M2 16 7 11 13 17 26 5 31 10 13 28Z"/></symbol>
+        <symbol id="tell-veil" viewBox="0 0 32 32">
+          <path d="M1 15Q16 0 31 15L25 22 17 26 7 22ZM7 15Q16 25 25 15 16 6 7 15M12 15A4 4 0 1 1 20 15 4 4 0 1 1 12 15" fill-rule="evenodd"/>
+        </symbol>
+        <symbol id="tell-clash" viewBox="0 0 32 32">
+          <path d="M1 7 11 12 14 16 11 20 1 25 6 16ZM31 7 21 12 18 16 21 20 31 25 26 16ZM14 2 21 2 16 13 12 13ZM16 19 20 19 17 30 10 30Z"/>
+        </symbol>
+        <symbol id="tell-weave" viewBox="0 0 32 32">
+          <path d="M2 10 12 2V7H24L19 12H12V17ZM30 22 20 30V25H8L13 20H20V15Z"/>
+        </symbol>
+        <symbol id="tell-pulse" viewBox="0 0 32 32">
+          <path d="M3 19 13 3H21L15 12H29L10 30 14 19Z"/>
+        </symbol>
+        <symbol id="tell-stomp" viewBox="0 0 32 32">
+          <path
+            d="M11 3H21L19 11 24 12 16 21 8 12H13ZM1 15L11 21 4 20ZM31 15L21 21 28 20ZM3 23L13 22 16 25 19 22 29 23 19 26 16 30 13 26Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="hazard" hidden></div>
+    <div id="shade"></div>
+    <div id="menu">
+      <svg id="logo" viewBox="-20 -15 655 195" aria-label="Tailwind" role="img">
+        <g transform="skewX(-15) translate(32 0)">
+          <g id="letters" fill="currentColor" fill-rule="evenodd">
+            <path d="M-26 8H82L80 34H58L55 108H23L26 34H5L-9 24H30L-15 20Z" />
+            <path d="M63 108 91 8h44l15 100h-32l-1-18H98l-4 18Zm40-40h13l-3-39Z" />
+            <path d="M158 8h32l-3 100h-32ZM199 8h32l-2 74h34l-6 26h-61Z" />
+            <path d="M258 8h33l-1 67 19-67h30l1 67 17-67h32l-34 100h-37l-1-55-17 55h-37Z" />
+            <path d="M395 8h32l-4 100h-32ZM436 8h30l20 48 2-48h29l-4 100h-29l-21-46-2 46h-29Z" />
+            <path d="M526 8h47q37 0 36 36l-2 27q-2 37-41 37h-44Zm31 25-2 50h10q10 0 11-14l1-23q1-13-10-13Z" />
+          </g>
+        </g>
+        <path d="M-4 148Q243 99 598 123L529 134Q291 124 102 154L196 132Z" fill="#ffca27" />
+        <path d="m518 147 51-9 33 1Z" fill="white" />
+      </svg>
+      <div id="subtitle">Into the Dusk</div>
+      <nav>
+        <button class="action main" id="start">
+          <svg><use href="#play" /></svg>Play
+        </button>
+        <button class="action" id="roostBtn">
+          <svg><use href="#roost" /></svg>Roost
+          <span class="wallet"
+            ><svg><use href="#crystal" /></svg><b id="bank">0</b></span
+          >
+        </button>
+        <button class="action" id="controls">
+          <svg><use href="#pad" /></svg>Controls
+        </button>
+      </nav>
+      <div id="location">
+        <button id="new" title="New map" aria-label="New map">
+          <svg><use href="#shuffle" /></svg><span id="place"></span><b id="seed"></b>
+        </button>
+      </div>
+      <div id="record"></div>
+      <div id="padLegend" class="padGuide">
+        <kbd data-pad="ok">A</kbd> Select <kbd data-pad="turn">X</kbd> New map
+      </div>
+    </div>
+    <aside>
+      <button id="audio" aria-label="Mute sound">
+        <svg><use href="#sound" /></svg>
+      </button>
+      <button id="screen" aria-label="Enter fullscreen">
+        <svg><use href="#full" /></svg>
+      </button>
+      <button id="pauseBtn" hidden aria-label="Pause">
+        <svg><use href="#pause" /></svg>
+      </button>
+    </aside>
+    <div id="hud" hidden>
+      <div class="stats">
+        <div id="health" role="meter" aria-label="HP" aria-valuemin="0">
+          <span>HP <b id="hpValue"></b></span>
+          <div class="hpTrack"><i id="hpLoss"></i><i id="hpFill"></i></div>
+          <div id="hpShield" hidden><svg aria-hidden="true"><use href="#shield" /></svg></div>
+        </div>
+        <div class="velocity">
+          <span id="speed">0</span> m/s
+          <span id="ram" hidden
+            ><svg viewBox="0 0 24 20"><path d="M1 1h6l6 9-6 9H1l6-9zM11 1h6l6 9-6 9h-6l6-9z" /></svg>Ram</span
+          >
+        </div>
+        <div id="reserve" role="meter" aria-label="Boost" aria-valuemin="0" aria-valuemax="100">
+          <svg viewBox="0 0 174 8">
+            <defs>
+              <path id="wing" d="M5 1H78L75 7H2Z M99 1H172L169 7H96Z" />
+              <clipPath id="fill"><rect id="energy" y="0" x="0" height="8" width="174" /></clipPath>
+            </defs>
+            <use href="#wing" fill="#120f24" fill-opacity=".62" />
+            <use href="#wing" fill="currentColor" clip-path="url(#fill)" />
+            <path d="M87 1.2 89.8 4 87 6.8 84.2 4Z" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+      <div id="raceClock">
+        <span id="courseName"></span>
+        <strong id="raceTime"></strong>
+        <div><i id="raceProgress"></i></div>
+        <span id="remaining"></span><span id="bestTime"></span>
+      </div>
+      <div id="raceStart">Move to start</div>
+      <div id="track">
+        <span id="region"></span>
+        <div id="distance"></div>
+        <div id="rivals" hidden></div>
+      </div>
+      <div id="arrival" hidden aria-hidden="true">
+        <svg viewBox="0 0 200 30">
+          <path d="M2 9Q41 13 83 11L93 18Q44 13 2 9M198 9Q159 13 117 11L107 18Q156 13 198 9Z" />
+          <path d="M56 18Q75 16 93 21L96 24Q80 19 56 18M144 18Q125 16 107 21L104 24Q120 19 144 18Z" />
+          <path d="M100 1 105 13 100 25 95 13ZM84 4 93 10 92 14ZM116 4 107 10 108 14Z" />
+        </svg>
+        <span id="arrivalName"></span>
+        <small id="arrivalRegion"></small>
+      </div>
+      <div id="boss" hidden>
+        <div>
+          <svg class="crest" viewBox="0 0 32 26" aria-hidden="true">
+            <path d="M3 9 10 14 9 5 16 13 23 5 22 14 29 9 24 20H8ZM9 22H23L21 24H11Z"/>
+            <path class="jewel" d="M16 0 19 5 16 10 13 5Z"/>
+          </svg>
+          <svg aria-label="Armored"><use href="#shield" /></svg>
+          <span id="bossName"></span><strong>II</strong><span id="bossHealth"></span>
+        </div>
+        <i role="meter" aria-labelledby="bossName" aria-valuemin="0"><span id="bossLoss"></span><b id="bossLife"></b></i>
+        <small id="counterplay"></small>
+      </div>
+      <div id="score">
+        <div class="totals">
+          <svg><use href="#crystal" /></svg><span id="gems">0</span> <svg><use href="#mask" /></svg
+          ><span id="kills">0</span>
+        </div>
+        <div id="level"></div>
+        <div id="xp" role="meter" aria-label="Experience"><i></i></div>
+        <button id="claim" hidden>
+          <svg><use href="#relic" /></svg><span id="claimLabel"></span><kbd>R</kbd>
+        </button>
+      </div>
+      <canvas id="radar" width="360" height="360" aria-label="Trail map"></canvas>
+      <div id="waypoints">
+        <div></div>
+      </div>
+      <div id="chain" data-tier="0">
+        <div class="tier"><b id="chainMult"></b><span id="chainName"></span></div>
+        <div class="hold"><i id="chainFill"></i></div>
+        <ol id="tricks"></ol>
+      </div>
+      <ul id="goals" aria-label="Goals for this run"></ul>
+      <div id="power"></div>
+      <div id="message"></div>
+      <div id="hint"></div>
+      <div id="finding" hidden aria-live="polite"></div>
+      <div id="skills">
+        <div id="gearKeys">
+          <button id="kitBtn" aria-label="Open Combat"><kbd>Tab</kbd> Combat</button>
+          <button id="riseBtn" aria-label="Rising knee"><kbd>F</kbd> Rise</button>
+        </div>
+        <div id="cuts" class="skill">
+          <div id="activeGear"></div>
+          <span><b id="styleName">Tailwind</b><small id="cutKey">LMB · Strike</small></span>
+          <i></i><i></i><i></i>
+        </div>
+        <div id="counter" class="skill charged">
+          <svg aria-hidden="true"><use href="#counterMark" /></svg>
+          <span>Step<small id="guardKey">RMB</small></span>
+          <b><i id="guardFill"></i></b>
+        </div>
+      </div>
+      <div id="combatText"></div>
+      <div id="clash" hidden>
+        <div class="side" data-hand="L" aria-hidden="true"></div>
+        <div class="side" data-hand="R" aria-hidden="true"></div>
+        <div class="exchange">
+          <div id="sequence" role="status" aria-live="polite">
+            <svg class="beatClock" viewBox="-54 -54 108 108" aria-hidden="true">
+              <circle r="50" class="track" />
+              <circle r="50" class="remaining" pathLength="1" transform="rotate(-90)" />
+            </svg>
+            <div class="halves" aria-hidden="true">
+              <span data-hand="L"><b></b></span><span data-hand="R"><b></b></span>
+            </div>
+            <svg class="verdict" viewBox="0 0 32 32" aria-hidden="true">
+              <path class="success" d="M5 16l7 7L27 8"/>
+              <path class="failure" d="M8 8l16 16M24 8L8 24"/>
+            </svg>
+          </div>
+          <div id="beats" aria-hidden="true"></div>
+          <p class="dialHint">Tap the lit side, anywhere on that half</p>
+        </div>
+      </div>
+      <div id="opponent" hidden>
+        <div id="tell" hidden>
+          <svg viewBox="-25 -25 50 50" aria-hidden="true">
+            <circle r="21" />
+            <circle r="21" pathLength="1" id="tellArc" />
+            <path d="M-25 -5 -18 0 -25 5M25 -5 18 0 25 5" />
+          </svg>
+          <span id="tellKey"></span>
+          <svg id="tellMove" aria-hidden="true"><use href="#tell-cut" /></svg>
+          <svg class="counterGlyph" aria-hidden="true"><use href="#counterMark" /></svg>
+        </div>
+        <div id="opponentName"></div>
+        <div id="lifeBar">
+          <svg><use href="#shield" /></svg><i></i><b></b>
+        </div>
+        <div id="reach"></div>
+      </div>
+      <div id="touch">
+        <div id="stick" aria-hidden="true">
+          <div class="base"><i></i><b></b></div>
+        </div>
+        <div id="stance" data-state="neutral" role="group" aria-label="Boost and dive">
+          <div class="stanceTrack">
+            <span class="stanceThumb" aria-hidden="true"></span>
+            <span class="stanceStop" data-pos="boost">
+              <svg aria-hidden="true"><use href="#t-boost" /></svg>
+              <b>Boost</b>
+            </span>
+            <span class="stanceStop" data-pos="neutral">
+              <i aria-hidden="true"></i>
+              <b>Neutral</b>
+            </span>
+            <span class="stanceStop" data-pos="dive">
+              <svg aria-hidden="true"><use href="#t-dive" /></svg>
+              <b>Dive</b>
+            </span>
+          </div>
+        </div>
+        <div id="hold" hidden aria-hidden="true"></div>
+        <div id="lock" hidden aria-hidden="true"></div>
+        <div id="echoes" aria-hidden="true"></div>
+        <div id="tip" hidden role="status">Left thumb moves · Right thumb: swipe ↑ and hold to boost, tap to strike · Slider ↓ dives</div>
+      </div>
+    </div>
+    <div id="modal" hidden>
+      <section>
+        <h1></h1>
+        <div id="detail"></div>
+        <div id="guide" hidden>
+          <article class="padGuide">
+            <p>
+              Ease the left stick forward to walk. Push farther to run and steer. Release to brake on land or
+              coast through a jump.
+            </p>
+            <div><span>Move / steer</span><kbd>Left stick</kbd></div>
+            <div><span>Camera / scroll</span><kbd>Right stick</kbd></div>
+            <div><span>Recenter</span><kbd data-pad="center">RS</kbd></div>
+            <div><span>Strike</span><kbd data-pad="cut">RT</kbd></div>
+            <div>
+              <span>Rising knee</span><span><kbd data-pad="ok">A</kbd> / <kbd>↓</kbd></span>
+            </div>
+            <div><span>Combat</span><span>D-pad <kbd>↑</kbd></span></div>
+            <div><span>Sidestep</span><kbd data-pad="sweep">RB</kbd></div>
+            <div>
+              <span>Boost</span><kbd data-pad="boost">LB</kbd>
+            </div>
+            <div>
+              <span>Dive / vault</span
+              ><span><kbd data-pad="dive">LT</kbd> / <kbd data-pad="back">B</kbd></span>
+            </div>
+            <div>
+              <span>Walk at full tilt</span><span>Hold <kbd data-pad="walk">LS</kbd></span>
+            </div>
+            <div><span>Turn around</span><kbd data-pad="turn">X</kbd></div>
+            <div><span>Choose a relic</span><kbd data-pad="relic">Y</kbd></div>
+            <div><span>Pause &amp; map</span><kbd data-pad="menu">Menu</kbd></div>
+            <p>
+              Use the D-pad to navigate, <kbd data-pad="ok">A</kbd> to select and
+              <kbd data-pad="back">B</kbd> to go back.
+            </p>
+          </article>
+          <article class="manualGuide">
+            <div>
+              <span>Move</span><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / Arrows</span>
+            </div>
+            <div>
+              <span>Run / steer</span><span>Hold <kbd>W</kbd> / <kbd>A</kbd> <kbd>D</kbd></span>
+            </div>
+            <div>
+              <span>Camera / recenter</span><span>Mouse / <kbd>C</kbd></span>
+            </div>
+            <div><span>Strike</span><kbd>Left click</kbd></div>
+            <div>
+              <span>Combat / Rising knee</span><span><kbd>Tab</kbd> / <kbd>F</kbd></span>
+            </div>
+            <div><span>Sidestep</span><kbd>Right click</kbd></div>
+            <div><span>Boost</span><kbd>Space</kbd></div>
+            <div><span>Dive / vault</span><kbd>Shift</kbd></div>
+            <div>
+              <span>Walk</span><span>Hold <kbd>Q</kbd></span>
+            </div>
+            <div><span>Turn around</span><kbd>E</kbd></div>
+            <div><span>Choose a relic</span><kbd>R</kbd></div>
+            <div><span>Pause / Atlas</span><span><kbd>Esc</kbd> / <kbd>M</kbd></span></div>
+            <div class="mobileGuide gestures">
+              <p>Left thumb steers: the stick appears where it lands and stays put. Right-side slider holds Boost up or Dive down and springs back to Neutral when released. Tap or swipe anywhere else to fight.</p>
+              <div><span>Walk / run</span><span>Push the stick a little / all the way up</span></div>
+              <div><span>Turn around</span><span>Pull the stick back while running</span></div>
+              <div><span>Boost</span><span>Swipe ↑ and keep holding</span></div>
+              <div><span>Boost / Dive</span><span>Right slider: hold ↑ Boost · hold ↓ Dive · release for Neutral</span></div>
+              <div><span>Dive attack</span><span>Hold Dive onto an enemy to strike and bounce automatically</span></div>
+              <div><span>Strike</span><span>Tap · tap an enemy to target it</span></div>
+              <div><span>Slide / Heel drop</span><span>Swipe ↓</span></div>
+              <div><span>Sidestep</span><span>Swipe ← or →</span></div>
+              <div><span>Boost + Strike</span><span>Swipe ↑ to boost, release and tap</span></div>
+              <div><span>Camera</span><span>Follows you · steer sideways on foot to swing it</span></div>
+              <p>When the circle appears, tap the lit side of the screen before the ring empties.</p>
+            </div>
+          </article>
+          <article>
+            <h2>Movement</h2>
+            <p>
+              Run over a crest to jump. Release to brake on land or coast in the air. Dive onto a downhill
+              slope for speed and boost. Hold Dive to vault gaps. Steer inland to leave a grind.
+            </p>
+            <p>
+              Never run back down the trail. After <strong>20 m</strong> a headwind takes your combo, boost and
+              speed, and from <strong>60 m</strong> it costs HP. Caves, islands, hunts and trials are sheltered.
+            </p>
+            <p>
+              At <strong><span data-smash-speed></span> m/s</strong> you can break rocks and earn
+              double distance XP. Trees break at <strong><span data-tree-speed></span> m/s</strong>.
+            </p>
+            <h2>Combat</h2>
+            <p>
+              Keep running. On <strong>gold</strong>, Step aside and tap Strike to counter. Tap it again to follow through. Dive under a sweep<span class="jumpMove"> or use Rise to jump a ground attack</span>.
+            </p>
+            <p>
+              Link two different hits to ready a finisher.<span class="jumpMove"> Try <strong>Rise → Strike → Dive + Strike</strong> to launch a rival and bring the group down with you.</span>
+            </p>
+            <p>
+              When the split circle appears, hit the lit side before the ring empties. Each flash gives you a fresh timer.
+            </p>
+            <h2>Exploration</h2>
+            <p>
+              Follow crystals to islands. Enter updrafts at <strong>30 m/s</strong> to reach caches. Shrines
+              teach styles, springs restore health and havens give you shelter.
+            </p>
+            <p>
+              Movement and timing power your strikes. Bosses and vaults can give gear one rank early and
+              grant ancient relics. Your relics last for one expedition.
+            </p>
+            <p>
+              Find a second spell to bind it to an <strong>imprint</strong>. It marks enemies for five seconds.
+              Finish a marked enemy to combine both elements. Open <strong>Combat</strong> to watch combos or change your setup.
+            </p>
+            <p>
+              Visit three sites or clear a boss or vault in a region to unlock its imprint.
+              Use the <strong>Roost</strong> to study gear, change your starting kit and pick a route.
+            </p>
+          </article>
+        </div>
+        <div id="choices"></div>
+      </section>
+    </div>
+  </body>
+</html>
